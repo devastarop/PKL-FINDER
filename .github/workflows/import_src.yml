@@ -30,7 +30,7 @@ jobs:
         run: |
           ls -la
 
-      - name: Commit and push
+      - name: Commit and push to branch 'baru'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -41,5 +41,5 @@ jobs:
             echo "No changes to commit"
           else
             git commit -m "Import WindhuMahayoga/PKL-Finder-App---Flutter source"
-            git push origin HEAD:main
+            git push origin HEAD:baru
           fi
