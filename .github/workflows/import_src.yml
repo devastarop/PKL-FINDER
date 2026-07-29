@@ -1,0 +1,45 @@
+name: Import PKL-Finder source
+
+on:
+  workflow_dispatch:
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout target repo
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+          fetch-depth: 0
+
+      - name: Install git
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y git
+
+      - name: Clone source repo
+        run: |
+          git clone --depth=1 https://github.com/WindhuMahayoga/PKL-Finder-App---Flutter.git source_repo
+
+      - name: Copy files from source
+        run: |
+          rsync -av --exclude='.git' source_repo/ ./
+
+      - name: Show copied files
+        run: |
+          ls -la
+
+      - name: Commit and push
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git add --all
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if git diff --staged --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Import WindhuMahayoga/PKL-Finder-App---Flutter source"
+            git push origin HEAD:main
+          fi
